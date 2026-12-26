@@ -1,0 +1,256 @@
+/* 1. Fonts */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/static/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/static/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/static/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Custom Properties */
+:root {
+  --color-green: hsl(75, 94%, 57%);
+  --color-white: hsl(0, 0%, 100%);
+  --color-grey-700: hsl(0, 0%, 20%);
+  --color-grey-800: hsl(0, 0%, 12%);
+  --color-grey-900: hsl(0, 0%, 8%);
+  --color-text-muted: hsl(0, 0%, 68%);
+
+  --font-family-base: "Inter", system-ui, -apple-system, sans-serif;
+  --font-size-body: 0.875rem;
+  --font-size-heading: 1.5rem;
+  --font-size-attribution: 0.6875rem;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-base: 1.5;
+
+  --space-100: 0.25rem;
+  --space-200: 0.5rem;
+  --space-300: 0.75rem;
+  --space-400: 1rem;
+  --space-500: 1.5rem;
+  --space-600: 2.5rem;
+
+  --radius-card: 0.75rem;
+  --radius-button: 0.5rem;
+
+  --card-max-width: 24rem;
+  --avatar-size: 5.5rem;
+  --transition-interactive: 150ms ease;
+}
+
+/* 3. Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-500);
+  background-color: var(--color-grey-900);
+  color: var(--color-white);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* 4. Layout */
+.page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* 5. Profile Card */
+.profile-card {
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding: var(--space-500);
+  border-radius: var(--radius-card);
+  background-color: var(--color-grey-800);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-500);
+}
+
+.profile-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-500);
+}
+
+.profile-card__avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.profile-card__name {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  color: var(--color-white);
+}
+
+.profile-card__location {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-green);
+}
+
+.profile-card__bio {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-white);
+}
+
+/* 6. Social Links */
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+}
+
+.social-list__link {
+  display: block;
+  width: 100%;
+  padding: var(--space-300);
+  border-radius: var(--radius-button);
+  background-color: var(--color-grey-700);
+  color: var(--color-white);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-base);
+  text-decoration: none;
+  transition: background-color var(--transition-interactive),
+    color var(--transition-interactive);
+}
+
+.social-list__link:hover,
+.social-list__link:focus-visible {
+  background-color: var(--color-green);
+  color: var(--color-grey-800);
+}
+
+.social-list__link:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+.social-list__link:active {
+  background-color: var(--color-green);
+  color: var(--color-grey-900);
+}
+
+/* 7. Attribution Footer */
+.attribution {
+  margin-top: var(--space-400);
+  font-size: var(--font-size-attribution);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.attribution a {
+  color: var(--color-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover,
+.attribution a:focus-visible {
+  color: var(--color-white);
+}
+
+.attribution a:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* 8. Responsive Breakpoints & Preferences */
+@media (min-width: 30rem) {
+  .profile-card {
+    padding: var(--space-600);
+  }
+}
+
+@media (min-height: 46rem) {
+  body {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: center;
+  }
+
+  .page {
+    grid-row: 2;
+  }
+
+  .attribution {
+    grid-row: 3;
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-list__link {
+    transition: none;
+  }
+}
